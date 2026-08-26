@@ -3,6 +3,7 @@ import {
   createCategory,
   deleteCategory,
   getCategories,
+  reorderCategories,
   updateCategory,
 } from '../../lib/categories'
 
@@ -12,9 +13,37 @@ export default function AdminCategories() {
   const [name, setName] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [editingName, setEditingName] = useState('')
+  const [draggedId, setDraggedId] = useState(null)
 
   function refresh() {
     return getCategories().then(setCategories)
+  }
+
+  function handleDragStart(id) {
+    setDraggedId(id)
+  }
+
+  function handleDragOver(e) {
+    e.preventDefault()
+  }
+
+  function handleDrop(targetId) {
+    if (!draggedId || draggedId === targetId) {
+      setDraggedId(null)
+      return
+    }
+    const list = [...categories]
+    const fromIndex = list.findIndex((c) => c.id === draggedId)
+    const toIndex = list.findIndex((c) => c.id === targetId)
+    if (fromIndex === -1 || toIndex === -1) {
+      setDraggedId(null)
+      return
+    }
+    const [moved] = list.splice(fromIndex, 1)
+    list.splice(toIndex, 0, moved)
+    setCategories(list)
+    setDraggedId(null)
+    reorderCategories(list).catch(() => refresh())
   }
 
   useEffect(() => {
@@ -66,17 +95,35 @@ export default function AdminCategories() {
       ) : (
         <div className="bg-white border border-slate-200 rounded-lg divide-y">
           {categories.map((c) => (
-            <div key={c.id} className="flex items-center justify-between p-3">
-              {editingId === c.id ? (
-                <input
-                  value={editingName}
-                  onChange={(e) => setEditingName(e.target.value)}
-                  className="border border-slate-300 rounded px-2 py-1 text-sm flex-1 mr-2"
-                  autoFocus
-                />
-              ) : (
-                <span className="text-sm text-slate-800">{c.name}</span>
-              )}
+            <div
+              key={c.id}
+              draggable
+              onDragStart={() => handleDragStart(c.id)}
+              onDragOver={handleDragOver}
+              onDrop={() => handleDrop(c.id)}
+              onDragEnd={() => setDraggedId(null)}
+              className={`flex items-center justify-between p-3 ${
+                draggedId === c.id ? 'opacity-40' : ''
+              }`}
+            >
+              <div className="flex items-center gap-2 flex-1 min-w-0">
+                <span
+                  className="text-slate-400 cursor-grab select-none shrink-0"
+                  title="Drag to reorder"
+                >
+                  ⠿
+                </span>
+                {editingId === c.id ? (
+                  <input
+                    value={editingName}
+                    onChange={(e) => setEditingName(e.target.value)}
+                    className="border border-slate-300 rounded px-2 py-1 text-sm flex-1 mr-2"
+                    autoFocus
+                  />
+                ) : (
+                  <span className="text-sm text-slate-800">{c.name}</span>
+                )}
+              </div>
               <div className="flex gap-3 text-sm shrink-0">
                 {editingId === c.id ? (
                   <>
