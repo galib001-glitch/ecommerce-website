@@ -94,12 +94,16 @@ export default function MakeProject() {
                     />
                   )}
                 </div>
-                <span className="flex-1 text-slate-700">{item.name}</span>
-                <span className="text-slate-500">{formatBDT(item.price)}</span>
+                <span className="flex-1 min-w-0 truncate text-slate-700">
+                  {item.name}
+                </span>
+                <span className="shrink-0 text-slate-500">
+                  {formatBDT(item.price)}
+                </span>
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="text-red-500 hover:underline"
+                  className="shrink-0 text-red-500 hover:underline"
                 >
                   Remove
                 </button>
