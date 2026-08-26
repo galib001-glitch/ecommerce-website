@@ -1,0 +1,151 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        myRole() == 'admin';
+    }
+
+    // service_provider is a super-admin above admin: it can do everything
+    // admin can, plus it's the only role that can grant/revoke 'admin' and
+    // 'service_provider' itself. Admins can grant/revoke 'assistant' but
+    // cannot touch the 'admin' or 'service_provider' roles.
+    function isServiceProvider() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        myRole() == 'service_provider';
+    }
+
+    function isSuperAdmin() {
+      return isAdmin() || isServiceProvider();
+    }
+
+    // staff = admin, assistant, or service_provider. Assistants manage
+    // day-to-day operations (products, categories, orders, custom projects,
+    // finance) but cannot touch banners, settings, or other users' roles.
+    function isStaff() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        (myRole() == 'admin' || myRole() == 'assistant' || myRole() == 'service_provider');
+    }
+
+    // users: each user manages their own profile, cannot self-assign a role.
+    // service_provider can change anyone's role, including granting/revoking
+    // 'admin' and 'service_provider'. admin can only grant/revoke
+    // 'assistant' — it cannot touch a user who is currently admin or
+    // service_provider, nor promote anyone to those roles.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isSuperAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.role == 'customer';
+      allow update: if isServiceProvider() ||
+        (isAdmin() &&
+          (resource.data.role == 'assistant' || resource.data.role == 'customer') &&
+          (request.resource.data.role == 'assistant' || request.resource.data.role == 'customer')) ||
+        (isSignedIn() && request.auth.uid == userId &&
+          request.resource.data.role == resource.data.role);
+      allow delete: if isSuperAdmin();
+    }
+
+    // categories: public read, staff write.
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    // banners: public read, admin/service_provider write. Powers the
+    // homepage hero carousel.
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // settings: single "site" doc with contact email/phone/facebook/address.
+    // Public read, admin/service_provider write.
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // products: public read. Staff can change anything. Anyone completing
+    // checkout may only decrement the stock field (never increase it or
+    // touch other fields) since there is no backend to process orders.
+    // Capped at 50 units per write — this isn't tied to a real order (no
+    // backend to verify that), so the cap just limits how fast someone
+    // could grief stock to 0 with direct writes; it also means a single
+    // order can't buy more than 50 of one item.
+    match /products/{productId} {
+      allow read: if true;
+      allow create, delete: if isStaff();
+      allow update: if isStaff() ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock']) &&
+          request.resource.data.stock is int &&
+          request.resource.data.stock >= 0 &&
+          request.resource.data.stock <= resource.data.stock &&
+          resource.data.stock - request.resource.data.stock <= 50);
+    }
+
+    // orders: customers (or guests) can create their own pending order and
+    // read only their own orders; staff can list all orders or change
+    // status. Guest orders (userId == null) can be read by anyone who has
+    // the order's document ID (an unguessable UUID) so the order
+    // confirmation page can show live status without requiring login.
+    match /orders/{orderId} {
+      allow create: if request.resource.data.status == 'pending' &&
+        request.resource.data.userId == (isSignedIn() ? request.auth.uid : null);
+      allow read: if isStaff() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid) ||
+        resource.data.userId == null;
+      allow update: if isStaff();
+      allow delete: if isStaff();
+    }
+
+    // customProjects: same access pattern as orders — customers (or guests)
+    // submit their own pending request and can read it back via its
+    // unguessable document ID; staff list all requests or change status.
+    match /customProjects/{projectId} {
+      allow create: if request.resource.data.status == 'pending' &&
+        request.resource.data.userId == (isSignedIn() ? request.auth.uid : null);
+      allow read: if isStaff() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid) ||
+        resource.data.userId == null;
+      allow update: if isStaff();
+      allow delete: if isStaff();
+    }
+
+    // customOrders: same access pattern as customProjects — customers (or
+    // guests) submit their own pending bespoke-order request and can read
+    // it back via its unguessable document ID; staff list all requests or
+    // change status.
+    match /customOrders/{orderId} {
+      allow create: if request.resource.data.status == 'pending' &&
+        request.resource.data.userId == (isSignedIn() ? request.auth.uid : null);
+      allow read: if isStaff() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid) ||
+        resource.data.userId == null;
+      allow update: if isStaff();
+      allow delete: if isStaff();
+    }
+
+    // restockRequests: a customer submits their own pending request when a
+    // product is out of stock, asking to be notified once it's restocked.
+    // No read-back needed (no confirmation page), so only staff can list
+    // and manage them.
+    match /restockRequests/{requestId} {
+      allow create: if request.resource.data.status == 'pending' &&
+        request.resource.data.userId == (isSignedIn() ? request.auth.uid : null);
+      allow read, update, delete: if isStaff();
+    }
+  }
+}
