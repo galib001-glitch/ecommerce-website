@@ -35,7 +35,18 @@ export default function Footer() {
           <p>bKash / Nagad (manual)</p>
         </div>
       </div>
-      <div className="border-t border-slate-800 py-6 px-4 flex flex-col items-center gap-2 text-center">
+      <div className="border-t border-slate-800 py-6 px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+        <p className="text-sm text-slate-400">
+          Owner:{' '}
+          <a
+            href="https://www.facebook.com/mohammad.esmail.960938"
+            target="_blank"
+            rel="noreferrer"
+            className="text-white font-medium hover:text-emerald-400 hover:underline transition-colors"
+          >
+            Mohammad Esmail
+          </a>
+        </p>
         <p className="text-sm text-slate-400">
           Developed by{' '}
           <a
@@ -48,8 +59,9 @@ export default function Footer() {
           </a>
         </p>
       </div>
-      <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} Eroboshop. All rights reserved.
+      <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500 px-4">
+        <p>A non-profit organization for students, helping students in robotics.</p>
+        <p>&copy; {new Date().getFullYear()} Eroboshop. All rights reserved.</p>
       </div>
     </footer>
   )
