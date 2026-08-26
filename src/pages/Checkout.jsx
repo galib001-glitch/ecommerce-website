@@ -293,11 +293,11 @@ export default function Checkout() {
         <h2 className="font-semibold text-slate-800 mb-4">Order Summary</h2>
         <div className="space-y-2 mb-4 text-sm">
           {items.map((i) => (
-            <div key={i.id} className="flex justify-between text-slate-600">
-              <span className="line-clamp-1">
+            <div key={i.id} className="flex justify-between gap-2 text-slate-600">
+              <span className="line-clamp-1 flex-1 min-w-0">
                 {i.name} &times; {i.qty}
               </span>
-              <span>{formatBDT(i.price * i.qty)}</span>
+              <span className="shrink-0">{formatBDT(i.price * i.qty)}</span>
             </div>
           ))}
         </div>

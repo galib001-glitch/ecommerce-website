@@ -3,20 +3,17 @@ import { Link } from 'react-router-dom'
 import HeroCarousel from '../components/HeroCarousel'
 import ProductCard from '../components/ProductCard'
 import { getBanners } from '../lib/banners'
-import { getCategories } from '../lib/categories'
 import { getNewestProducts } from '../lib/products'
 
 export default function Home() {
   const [products, setProducts] = useState([])
-  const [categories, setCategories] = useState([])
   const [banners, setBanners] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    Promise.all([getNewestProducts(8), getCategories(), getBanners()])
-      .then(([p, c, b]) => {
+    Promise.all([getNewestProducts(8), getBanners()])
+      .then(([p, b]) => {
         setProducts(p)
-        setCategories(c)
         setBanners(b)
       })
       .finally(() => setLoading(false))
@@ -40,25 +37,6 @@ export default function Home() {
           >
             Shop Now
           </Link>
-        </section>
-      )}
-
-      {categories.length > 0 && (
-        <section>
-          <h2 className="text-xl font-semibold text-slate-800 mb-4">
-            Shop by Category
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            {categories.map((c) => (
-              <Link
-                key={c.id}
-                to={`/products?category=${c.id}`}
-                className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm text-slate-700 hover:border-emerald-500 hover:text-emerald-700"
-              >
-                {c.name}
-              </Link>
-            ))}
-          </div>
         </section>
       )}
 
