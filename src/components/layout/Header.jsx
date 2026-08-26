@@ -16,6 +16,53 @@ export default function Header() {
     navigate(`/products?q=${encodeURIComponent(search.trim())}`)
   }
 
+  const profileMenu = user ? (
+    <div className="relative group">
+      <button className="flex items-center gap-1.5 text-sm text-slate-700 hover:text-emerald-600">
+        <svg
+          className="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
+          />
+        </svg>
+        Profile
+      </button>
+      <div className="absolute right-0 hidden group-hover:block bg-white border border-slate-200 rounded-md shadow-lg py-1 w-40 z-20">
+        <Link
+          to="/account"
+          className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+        >
+          My Account
+        </Link>
+        {isStaff && (
+          <Link
+            to="/admin"
+            className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Admin
+          </Link>
+        )}
+        <button
+          onClick={logout}
+          className="block w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  ) : (
+    <Link to="/login" className="text-sm text-slate-700 hover:text-emerald-600">
+      Sign in
+    </Link>
+  )
+
   return (
     <header className="bg-white border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 py-4 flex flex-wrap items-center gap-4">
@@ -23,6 +70,8 @@ export default function Header() {
           <img src="/logo.png" alt="Eroboshop" className="h-10 w-10 rounded-full" />
           <span className="text-2xl font-bold text-slate-900">Eroboshop</span>
         </Link>
+
+        <div className="sm:hidden ml-auto">{profileMenu}</div>
 
         <form
           onSubmit={handleSearch}
@@ -44,52 +93,7 @@ export default function Header() {
         </form>
 
         <div className="flex items-center gap-4 shrink-0 ml-auto sm:ml-0">
-          {user ? (
-            <div className="relative group">
-              <button className="flex items-center gap-1.5 text-sm text-slate-700 hover:text-emerald-600">
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
-                  />
-                </svg>
-                Profile
-              </button>
-              <div className="absolute right-0 hidden group-hover:block bg-white border border-slate-200 rounded-md shadow-lg py-1 w-40 z-20">
-                <Link
-                  to="/account"
-                  className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                >
-                  My Account
-                </Link>
-                {isStaff && (
-                  <Link
-                    to="/admin"
-                    className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                  >
-                    Admin
-                  </Link>
-                )}
-                <button
-                  onClick={logout}
-                  className="block w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                >
-                  Logout
-                </button>
-              </div>
-            </div>
-          ) : (
-            <Link to="/login" className="text-sm text-slate-700 hover:text-emerald-600">
-              Sign in
-            </Link>
-          )}
+          <div className="hidden sm:block">{profileMenu}</div>
 
           <Link
             to="/make-project"
