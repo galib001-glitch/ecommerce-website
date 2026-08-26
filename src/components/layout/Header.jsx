@@ -1,24 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import { useProjectCart } from '../../context/ProjectCartContext'
 
-export default function Header() {
-  const { count } = useCart()
-  const { count: projectCount } = useProjectCart()
-  const { user, isStaff, logout } = useAuth()
-  const [search, setSearch] = useState('')
-  const navigate = useNavigate()
+function ProfileMenu({ user, isStaff, logout }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
 
-  function handleSearch(e) {
-    e.preventDefault()
-    navigate(`/products?q=${encodeURIComponent(search.trim())}`)
+  useEffect(() => {
+    if (!open) return
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('click', handleClickOutside)
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [open])
+
+  if (!user) {
+    return (
+      <Link to="/login" className="text-sm text-slate-700 hover:text-emerald-600">
+        Sign in
+      </Link>
+    )
   }
 
-  const profileMenu = user ? (
-    <div className="relative group">
-      <button className="flex items-center gap-1.5 text-sm text-slate-700 hover:text-emerald-600">
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-1.5 text-sm text-slate-700 hover:text-emerald-600"
+      >
         <svg
           className="w-5 h-5"
           viewBox="0 0 24 24"
@@ -34,34 +46,50 @@ export default function Header() {
         </svg>
         Profile
       </button>
-      <div className="absolute right-0 hidden group-hover:block bg-white border border-slate-200 rounded-md shadow-lg py-1 w-40 z-20">
-        <Link
-          to="/account"
-          className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
-        >
-          My Account
-        </Link>
-        {isStaff && (
+      {open && (
+        <div className="absolute right-0 bg-white border border-slate-200 rounded-md shadow-lg py-1 w-40 z-20">
           <Link
-            to="/admin"
+            to="/account"
+            onClick={() => setOpen(false)}
             className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
           >
-            Admin
+            My Account
           </Link>
-        )}
-        <button
-          onClick={logout}
-          className="block w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
-        >
-          Logout
-        </button>
-      </div>
+          {isStaff && (
+            <Link
+              to="/admin"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            >
+              Admin
+            </Link>
+          )}
+          <button
+            onClick={() => {
+              setOpen(false)
+              logout()
+            }}
+            className="block w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Logout
+          </button>
+        </div>
+      )}
     </div>
-  ) : (
-    <Link to="/login" className="text-sm text-slate-700 hover:text-emerald-600">
-      Sign in
-    </Link>
   )
+}
+
+export default function Header() {
+  const { count } = useCart()
+  const { count: projectCount } = useProjectCart()
+  const { user, isStaff, logout } = useAuth()
+  const [search, setSearch] = useState('')
+  const navigate = useNavigate()
+
+  function handleSearch(e) {
+    e.preventDefault()
+    navigate(`/products?q=${encodeURIComponent(search.trim())}`)
+  }
 
   return (
     <header className="bg-white border-b border-slate-200">
@@ -71,7 +99,7 @@ export default function Header() {
           <span className="text-2xl font-bold text-slate-900">Eroboshop</span>
         </Link>
 
-        <div className="sm:hidden ml-auto">{profileMenu}</div>
+        <div className="sm:hidden ml-auto"><ProfileMenu user={user} isStaff={isStaff} logout={logout} /></div>
 
         <form
           onSubmit={handleSearch}
@@ -93,7 +121,7 @@ export default function Header() {
         </form>
 
         <div className="flex items-center gap-4 shrink-0 ml-auto sm:ml-0">
-          <div className="hidden sm:block">{profileMenu}</div>
+          <div className="hidden sm:block"><ProfileMenu user={user} isStaff={isStaff} logout={logout} /></div>
 
           <Link
             to="/make-project"
