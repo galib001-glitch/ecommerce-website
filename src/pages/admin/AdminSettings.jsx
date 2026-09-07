@@ -18,12 +18,30 @@ export default function AdminSettings() {
     setSaved(false)
   }
 
+  function updatePhone(index, value) {
+    setForm((f) => ({
+      ...f,
+      phones: f.phones.map((p, i) => (i === index ? value : p)),
+    }))
+    setSaved(false)
+  }
+
+  function addPhone() {
+    setForm((f) => ({ ...f, phones: [...f.phones, ''] }))
+  }
+
+  function removePhone(index) {
+    setForm((f) => ({ ...f, phones: f.phones.filter((_, i) => i !== index) }))
+    setSaved(false)
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
     setSaving(true)
     try {
       await updateSettings({
         ...form,
+        phones: form.phones.map((p) => p.trim()).filter(Boolean),
         bkashChargePercent: Number(form.bkashChargePercent) || 0,
         nagadChargePercent: Number(form.nagadChargePercent) || 0,
       })
@@ -54,25 +72,60 @@ export default function AdminSettings() {
         </div>
 
         <div>
-          <label className="block text-sm text-slate-600 mb-1">Phone number</label>
-          <input
-            value={form.phone}
-            onChange={(e) => update('phone', e.target.value)}
-            placeholder="01XXXXXXXXX"
-            className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
-          />
+          <label className="block text-sm text-slate-600 mb-1">Phone numbers</label>
+          <div className="space-y-2">
+            {form.phones.map((phone, i) => (
+              <div key={i} className="flex gap-2">
+                <input
+                  value={phone}
+                  onChange={(e) => updatePhone(i, e.target.value)}
+                  placeholder="01XXXXXXXXX"
+                  className="flex-1 border border-slate-300 rounded px-3 py-2 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => removePhone(i)}
+                  className="px-3 py-2 rounded-md text-sm text-red-600 border border-red-300 hover:bg-red-50"
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={addPhone}
+            className="mt-2 text-sm font-medium text-orange-700 hover:underline"
+          >
+            + Add phone number
+          </button>
         </div>
 
-        <div>
-          <label className="block text-sm text-slate-600 mb-1">Facebook page URL</label>
-          <input
-            type="url"
-            value={form.facebookUrl}
-            onChange={(e) => update('facebookUrl', e.target.value)}
-            placeholder="https://facebook.com/yourpage"
-            className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
-          />
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm text-slate-600 mb-1">Facebook page URL</label>
+            <input
+              type="url"
+              value={form.facebookUrl}
+              onChange={(e) => update('facebookUrl', e.target.value)}
+              placeholder="https://facebook.com/yourpage"
+              className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-sm text-slate-600 mb-1">WhatsApp number</label>
+            <input
+              value={form.whatsappNumber}
+              onChange={(e) => update('whatsappNumber', e.target.value)}
+              placeholder="+8801XXXXXXXXX"
+              className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
+            />
+          </div>
         </div>
+        <p className="text-xs text-slate-500 -mt-2">
+          Facebook and WhatsApp are shown as icon links in the top bar and
+          footer. Include the country code for WhatsApp (e.g. +8801XXXXXXXXX).
+        </p>
 
         <div>
           <label className="block text-sm text-slate-600 mb-1">Address</label>
@@ -161,11 +214,11 @@ export default function AdminSettings() {
           <button
             type="submit"
             disabled={saving}
-            className="bg-emerald-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50"
+            className="bg-orange-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-orange-700 disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Settings'}
           </button>
-          {saved && <span className="text-sm text-emerald-600">Saved!</span>}
+          {saved && <span className="text-sm text-orange-600">Saved!</span>}
         </div>
       </form>
     </div>

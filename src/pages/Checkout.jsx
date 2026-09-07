@@ -199,7 +199,7 @@ export default function Checkout() {
             ))}
 
             {isBaust && (
-              <p className="text-xs text-emerald-700 pl-6">
+              <p className="text-xs text-orange-700 pl-6">
                 Free Cash on Delivery for BAUST — pay the full{' '}
                 {formatBDT(total)} in cash on delivery. No advance payment or
                 transaction ID needed.
@@ -283,7 +283,7 @@ export default function Checkout() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-emerald-600 text-white font-medium py-3 rounded-md hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full bg-orange-600 text-white font-medium py-3 rounded-md hover:bg-orange-700 disabled:opacity-50"
         >
           {submitting ? 'Placing order...' : `Place Order — ${formatBDT(total)}`}
         </button>

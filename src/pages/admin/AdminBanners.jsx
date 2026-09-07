@@ -92,7 +92,7 @@ export default function AdminBanners() {
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button
           type="submit"
-          className="bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700"
+          className="bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700"
         >
           Add Banner
         </button>

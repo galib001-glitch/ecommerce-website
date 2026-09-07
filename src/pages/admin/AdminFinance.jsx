@@ -146,19 +146,19 @@ export default function AdminFinance() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => handleDownloadReport(1)}
-            className="text-xs font-medium text-emerald-700 border border-emerald-300 rounded px-3 py-1.5 hover:bg-emerald-50"
+            className="text-xs font-medium text-orange-700 border border-orange-300 rounded px-3 py-1.5 hover:bg-orange-50"
           >
             Last 1 Month
           </button>
           <button
             onClick={() => handleDownloadReport(2)}
-            className="text-xs font-medium text-emerald-700 border border-emerald-300 rounded px-3 py-1.5 hover:bg-emerald-50"
+            className="text-xs font-medium text-orange-700 border border-orange-300 rounded px-3 py-1.5 hover:bg-orange-50"
           >
             Last 2 Months
           </button>
           <button
             onClick={() => handleDownloadReport(3)}
-            className="text-xs font-medium text-emerald-700 border border-emerald-300 rounded px-3 py-1.5 hover:bg-emerald-50"
+            className="text-xs font-medium text-orange-700 border border-orange-300 rounded px-3 py-1.5 hover:bg-orange-50"
           >
             Last 3 Months (All)
           </button>

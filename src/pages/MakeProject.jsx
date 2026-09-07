@@ -189,7 +189,7 @@ export default function MakeProject() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-emerald-600 text-white font-medium py-3 rounded-md hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full bg-orange-600 text-white font-medium py-3 rounded-md hover:bg-orange-700 disabled:opacity-50"
         >
           {submitting ? 'Submitting...' : 'Submit Project Request'}
         </button>

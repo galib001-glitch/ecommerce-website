@@ -122,7 +122,7 @@ export default function ProductDetail() {
                 key={i}
                 onClick={() => setActiveImage(i)}
                 className={`w-16 h-16 border rounded overflow-hidden ${
-                  i === activeImage ? 'border-emerald-600' : 'border-slate-200'
+                  i === activeImage ? 'border-orange-600' : 'border-slate-200'
                 }`}
               >
                 {img && (
@@ -135,14 +135,14 @@ export default function ProductDetail() {
       </div>
 
       <div>
-        <Link to="/products" className="text-sm text-emerald-700 hover:underline">
+        <Link to="/products" className="text-sm text-orange-700 hover:underline">
           &larr; Back to products
         </Link>
         <h1 className="text-2xl font-bold text-slate-900 mt-2 mb-2">
           {product.name}
         </h1>
         <div className="flex items-center gap-3 mb-4">
-          <p className="text-2xl font-semibold text-emerald-700">
+          <p className="text-2xl font-semibold text-orange-700">
             {formatBDT(product.price)}
           </p>
           {hasDiscount && (
@@ -179,7 +179,7 @@ export default function ProductDetail() {
               This product is currently out of stock.
             </p>
             {notifySent ? (
-              <p className="text-sm text-emerald-700">
+              <p className="text-sm text-orange-700">
                 Thanks — the seller has been notified and will reach out once
                 it's restocked.
               </p>
@@ -228,14 +228,14 @@ export default function ProductDetail() {
           <button
             onClick={handleAddToCart}
             disabled={outOfStock}
-            className="flex-1 border border-emerald-600 text-emerald-700 font-medium py-2 rounded-md hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 border border-orange-600 text-orange-700 font-medium py-2 rounded-md hover:bg-orange-50 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {added ? 'Added!' : 'Add to Cart'}
           </button>
           <button
             onClick={handleBuyNow}
             disabled={outOfStock}
-            className="flex-1 bg-emerald-600 text-white font-medium py-2 rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 bg-orange-600 text-white font-medium py-2 rounded-md hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Buy Now
           </button>

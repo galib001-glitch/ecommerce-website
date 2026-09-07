@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCategories } from '../../lib/categories'
 
@@ -14,11 +14,33 @@ export default function CategoryNav() {
 
   return (
     <>
-      <nav className="bg-slate-800 text-slate-100">
-        <div className="mx-auto max-w-7xl px-4 flex items-center gap-6 h-10 overflow-x-auto text-sm">
+      <nav className="bg-slate-900 text-slate-100">
+        <div className="mx-auto max-w-7xl px-4 flex items-center gap-5 sm:gap-6 h-10 overflow-x-auto text-sm">
+          <Link
+            to="/"
+            className="flex items-center gap-1.5 whitespace-nowrap hover:text-orange-400 transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M2.25 12l8.954-8.955a1.5 1.5 0 0 1 2.122 0L22.25 12M4.5 9.75V21a.75.75 0 0 0 .75.75H9.75v-6a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v6h4.5a.75.75 0 0 0 .75-.75V9.75"
+              />
+            </svg>
+            Home
+          </Link>
+          <Link to="/products" className="whitespace-nowrap hover:text-orange-400 transition-colors">
+            All Products
+          </Link>
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 whitespace-nowrap hover:text-emerald-400"
+            className="flex items-center gap-2 whitespace-nowrap hover:text-orange-400 transition-colors"
           >
             <svg
               className="w-4 h-4"
@@ -36,9 +58,8 @@ export default function CategoryNav() {
             Categories
           </button>
           <Link
-            to="/"
-            className="flex items-center whitespace-nowrap hover:text-emerald-400"
-            aria-label="Home"
+            to="/book-workshop"
+            className="flex items-center gap-1.5 whitespace-nowrap text-orange-400 hover:text-orange-300 transition-colors ml-auto"
           >
             <svg
               className="w-4 h-4"
@@ -50,12 +71,15 @@ export default function CategoryNav() {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M2.25 12l8.954-8.955a1.5 1.5 0 0 1 2.122 0L22.25 12M4.5 9.75V21a.75.75 0 0 0 .75.75H9.75v-6a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v6h4.5a.75.75 0 0 0 .75-.75V9.75"
+                d="M4.5 3.75h15v11.25h-15z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 20.25h6M12 15v5.25M4.5 9h15"
               />
             </svg>
-          </Link>
-          <Link to="/products" className="whitespace-nowrap hover:text-emerald-400">
-            All Products
+            Book a Workshop
           </Link>
         </div>
       </nav>
@@ -88,7 +112,7 @@ export default function CategoryNav() {
             <Link
               to="/products"
               onClick={() => setOpen(false)}
-              className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+              className="block px-4 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700"
             >
               All Products
             </Link>
@@ -97,7 +121,7 @@ export default function CategoryNav() {
                 key={c.id}
                 to={`/products?category=${c.id}`}
                 onClick={() => setOpen(false)}
-                className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                className="block px-4 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700"
               >
                 {c.name}
               </Link>

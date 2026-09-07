@@ -131,12 +131,12 @@ export default function Account() {
           />
           {passwordError && <p className="text-sm text-red-600">{passwordError}</p>}
           {passwordChanged && (
-            <p className="text-sm text-emerald-600">Password updated!</p>
+            <p className="text-sm text-orange-600">Password updated!</p>
           )}
           <button
             type="submit"
             disabled={passwordSaving}
-            className="bg-emerald-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50"
+            className="bg-orange-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-orange-700 disabled:opacity-50"
           >
             {passwordSaving ? 'Saving...' : 'Update Password'}
           </button>
@@ -155,7 +155,7 @@ export default function Account() {
               <Link
                 key={order.id}
                 to={`/order-confirmation/${order.id}`}
-                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-emerald-300"
+                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-orange-300"
               >
                 <div className="flex justify-between mb-2">
                   <span className="font-mono text-xs text-slate-500">
@@ -199,7 +199,7 @@ export default function Account() {
               <Link
                 key={project.id}
                 to={`/project-confirmation/${project.id}`}
-                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-emerald-300"
+                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-orange-300"
               >
                 <div className="flex justify-between mb-2">
                   <span className="font-mono text-xs text-slate-500">
@@ -235,7 +235,7 @@ export default function Account() {
               <Link
                 key={order.id}
                 to={`/custom-order-confirmation/${order.id}`}
-                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-emerald-300"
+                className="block bg-white border border-slate-200 rounded-lg p-4 text-sm hover:border-orange-300"
               >
                 <div className="flex justify-between mb-2">
                   <span className="font-mono text-xs text-slate-500">

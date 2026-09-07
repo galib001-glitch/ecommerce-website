@@ -84,7 +84,7 @@ export default function AdminCategories() {
         />
         <button
           type="submit"
-          className="bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700"
+          className="bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700"
         >
           Add
         </button>
@@ -129,7 +129,7 @@ export default function AdminCategories() {
                   <>
                     <button
                       onClick={() => handleSaveEdit(c.id)}
-                      className="text-emerald-700 hover:underline"
+                      className="text-orange-700 hover:underline"
                     >
                       Save
                     </button>

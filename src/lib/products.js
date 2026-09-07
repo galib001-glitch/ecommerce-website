@@ -20,16 +20,24 @@ export async function getAllProducts() {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }))
 }
 
-export async function getFeaturedProducts(count = 8) {
+export async function getFeaturedProducts(count) {
   const snap = await getDocs(
-    query(
-      productsRef,
-      where('featured', '==', true),
-      orderBy('createdAt', 'desc'),
-      limit(count),
-    ),
+    query(productsRef, where('featured', '==', true), orderBy('createdAt', 'desc')),
   )
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+  const products = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+
+  // Admin-set `sectionOrder` (lower first) takes priority; unordered items
+  // fall back to newest-first and are appended after ordered ones.
+  products.sort((a, b) => {
+    const aHas = typeof a.sectionOrder === 'number'
+    const bHas = typeof b.sectionOrder === 'number'
+    if (aHas && bHas) return a.sectionOrder - b.sectionOrder
+    if (aHas) return -1
+    if (bHas) return 1
+    return 0
+  })
+
+  return typeof count === 'number' ? products.slice(0, count) : products
 }
 
 export async function getNewestProducts(count = 8) {

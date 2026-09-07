@@ -138,6 +138,20 @@ service cloud.firestore {
       allow delete: if isStaff();
     }
 
+    // workshopBookings: same access pattern as customOrders — customers (or
+    // guests) submit their own pending workshop request and can read it back
+    // via its unguessable document ID; staff list all requests or change
+    // status.
+    match /workshopBookings/{bookingId} {
+      allow create: if request.resource.data.status == 'pending' &&
+        request.resource.data.userId == (isSignedIn() ? request.auth.uid : null);
+      allow read: if isStaff() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid) ||
+        resource.data.userId == null;
+      allow update: if isStaff();
+      allow delete: if isStaff();
+    }
+
     // restockRequests: a customer submits their own pending request when a
     // product is out of stock, asking to be notified once it's restocked.
     // No read-back needed (no confirmation page), so only staff can list

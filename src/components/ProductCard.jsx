@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { formatBDT } from '../lib/format'
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, index, className = '' }) {
   const image = product.images?.[0]
   const outOfStock = (product.stock ?? 0) <= 0
   const hasDiscount = product.originalPrice > product.price
@@ -12,9 +12,14 @@ export default function ProductCard({ product }) {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="group bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+      className={`group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-orange-200 transition-all duration-200 flex flex-col ${className}`}
     >
       <div className="relative aspect-square bg-slate-100 flex items-center justify-center overflow-hidden">
+        {typeof index === 'number' && (
+          <span className="absolute top-2 right-2 z-10 bg-slate-900/80 text-white text-xs font-semibold h-6 w-6 rounded-full flex items-center justify-center">
+            {index + 1}
+          </span>
+        )}
         {hasDiscount && (
           <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-1.5 py-0.5 rounded">
             -{discountPercent}%
@@ -41,7 +46,7 @@ export default function ProductCard({ product }) {
                 {formatBDT(product.originalPrice)}
               </span>
             )}
-            <span className="text-emerald-700 font-semibold">
+            <span className="text-orange-700 font-semibold">
               {formatBDT(product.price)}
             </span>
           </div>

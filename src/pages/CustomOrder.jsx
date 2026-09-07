@@ -160,7 +160,7 @@ export default function CustomOrder() {
           <button
             type="button"
             onClick={addRow}
-            className="mt-3 text-sm font-medium text-emerald-700 hover:underline"
+            className="mt-3 text-sm font-medium text-orange-700 hover:underline"
           >
             + Add Row
           </button>
@@ -219,7 +219,7 @@ export default function CustomOrder() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-emerald-600 text-white font-medium py-3 rounded-md hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full bg-orange-600 text-white font-medium py-3 rounded-md hover:bg-orange-700 disabled:opacity-50"
         >
           {submitting ? 'Submitting...' : 'Submit Custom Order'}
         </button>

@@ -12,7 +12,7 @@ export default function Cart() {
         <p className="text-slate-600 mb-4">Your cart is empty.</p>
         <Link
           to="/products"
-          className="inline-block bg-emerald-600 text-white px-5 py-2 rounded-md hover:bg-emerald-700"
+          className="inline-block bg-orange-600 text-white px-5 py-2 rounded-md hover:bg-orange-700"
         >
           Browse Products
         </Link>
@@ -40,11 +40,11 @@ export default function Cart() {
             <div className="flex-1 min-w-0">
               <Link
                 to={`/product/${item.id}`}
-                className="font-medium text-slate-800 hover:text-emerald-700 line-clamp-1"
+                className="font-medium text-slate-800 hover:text-orange-700 line-clamp-1"
               >
                 {item.name}
               </Link>
-              <p className="text-emerald-700 text-sm font-semibold">
+              <p className="text-orange-700 text-sm font-semibold">
                 {formatBDT(item.price)}
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function Cart() {
         </p>
         <button
           onClick={() => navigate('/checkout')}
-          className="w-full bg-emerald-600 text-white font-medium py-2 rounded-md hover:bg-emerald-700"
+          className="w-full bg-orange-600 text-white font-medium py-2 rounded-md hover:bg-orange-700"
         >
           Proceed to Checkout
         </button>

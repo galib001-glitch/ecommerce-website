@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useSettings } from '../context/SettingsContext'
 import { formatBDT } from '../lib/format'
@@ -7,7 +7,7 @@ import { subscribeToOrder } from '../lib/orders'
 
 export default function OrderConfirmation() {
   const { id } = useParams()
-  const { email, phone, address } = useSettings()
+  const { email, phones, address } = useSettings()
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -31,7 +31,7 @@ export default function OrderConfirmation() {
         </p>
         <Link
           to="/products"
-          className="inline-block bg-emerald-600 text-white px-6 py-2 rounded-md hover:bg-emerald-700"
+          className="inline-block bg-orange-600 text-white px-6 py-2 rounded-md hover:bg-orange-700"
         >
           Continue Shopping
         </Link>
@@ -64,13 +64,13 @@ export default function OrderConfirmation() {
 
       <div className="receipt-print bg-white border border-slate-200 rounded-lg p-5 text-sm">
         <div className="text-center border-b border-slate-200 pb-3 mb-3">
-          <p className="font-bold text-slate-900">Eroboshop</p>
+          <p className="font-bold text-slate-900">EROBOSHOP</p>
           {address && <p className="text-slate-500 text-xs">{address}</p>}
           <p className="text-slate-500 text-xs">
-            {[phone, email].filter(Boolean).join(' · ')}
+            {[phones?.[0], email].filter(Boolean).join(' · ')}
           </p>
           {isDelivered && (
-            <p className="mt-2 font-semibold text-emerald-700 tracking-wide">
+            <p className="mt-2 font-semibold text-orange-700 tracking-wide">
               RECEIPT
             </p>
           )}
@@ -150,7 +150,7 @@ export default function OrderConfirmation() {
 
         {isDelivered && (
           <p className="text-center text-xs text-slate-400 mt-4 pt-3 border-t border-slate-200">
-            Thank you for shopping with Eroboshop!
+            Thank you for shopping with EROBOSHOP!
           </p>
         )}
       </div>
@@ -179,7 +179,7 @@ export default function OrderConfirmation() {
       <div className="text-center no-print">
         <Link
           to="/products"
-          className="inline-block bg-emerald-600 text-white px-6 py-2 rounded-md hover:bg-emerald-700"
+          className="inline-block bg-orange-600 text-white px-6 py-2 rounded-md hover:bg-orange-700"
         >
           Continue Shopping
         </Link>

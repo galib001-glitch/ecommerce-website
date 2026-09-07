@@ -4,11 +4,13 @@ import { useAuth } from '../../context/AuthContext'
 const staffLinks = [
   { to: '/admin', label: 'Dashboard', end: true },
   { to: '/admin/products', label: 'Products' },
+  { to: '/admin/section', label: 'Section' },
   { to: '/admin/restock', label: 'Restock' },
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/orders', label: 'Orders' },
   { to: '/admin/projects', label: 'Custom Projects' },
   { to: '/admin/custom-orders', label: 'Custom Orders' },
+  { to: '/admin/workshops', label: 'Workshops' },
   { to: '/admin/finance', label: 'Finance' },
 ]
 
@@ -23,7 +25,7 @@ export default function AdminLayout() {
   const links = isSuperAdmin ? [...staffLinks, ...adminOnlyLinks] : staffLinks
 
   return (
-    <div className="grid sm:grid-cols-[180px_1fr] gap-6">
+    <div className="grid sm:grid-cols-[190px_1fr] gap-4 sm:gap-6">
       <aside className="space-y-1">
         {links.map((link) => (
           <NavLink
@@ -33,7 +35,7 @@ export default function AdminLayout() {
             className={({ isActive }) =>
               `block px-3 py-2 rounded text-sm ${
                 isActive
-                  ? 'bg-emerald-50 text-emerald-700 font-medium'
+                  ? 'bg-orange-50 text-orange-700 font-medium'
                   : 'text-slate-600 hover:bg-slate-100'
               }`
             }

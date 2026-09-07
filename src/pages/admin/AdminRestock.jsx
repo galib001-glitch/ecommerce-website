@@ -76,7 +76,7 @@ export default function AdminRestock() {
                     <td className="p-2">
                       <Link
                         to={`/admin/products/${p.id}`}
-                        className="text-slate-800 hover:text-emerald-700"
+                        className="text-slate-800 hover:text-orange-700"
                       >
                         {p.name}
                       </Link>
@@ -103,7 +103,7 @@ export default function AdminRestock() {
                       <button
                         onClick={() => handleRestock(p.id)}
                         disabled={savingId === p.id}
-                        className="text-emerald-700 hover:underline disabled:opacity-50"
+                        className="text-orange-700 hover:underline disabled:opacity-50"
                       >
                         {savingId === p.id ? 'Saving...' : 'Restock'}
                       </button>
@@ -142,7 +142,7 @@ export default function AdminRestock() {
                       <span
                         className={
                           r.status === 'fulfilled'
-                            ? 'text-emerald-700'
+                            ? 'text-orange-700'
                             : 'text-amber-600'
                         }
                       >

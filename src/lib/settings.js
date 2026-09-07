@@ -5,19 +5,28 @@ const settingsRef = doc(db, 'settings', 'site')
 
 export const DEFAULT_SETTINGS = {
   email: 'support@eroboshop.org',
-  phone: '',
+  phones: [],
   facebookUrl: '',
+  whatsappNumber: '',
   address: '',
   bkashNumber: '',
   nagadNumber: '',
   bkashChargePercent: 0,
   nagadChargePercent: 0,
-  announcementText: 'Welcome to Eroboshop — Cash on Delivery available nationwide!',
+  announcementText: 'Welcome to EROBOSHOP — Cash on Delivery available nationwide!',
 }
 
 export async function getSettings() {
   const snap = await getDoc(settingsRef)
-  return snap.exists() ? { ...DEFAULT_SETTINGS, ...snap.data() } : DEFAULT_SETTINGS
+  if (!snap.exists()) return DEFAULT_SETTINGS
+
+  const data = snap.data()
+  const merged = { ...DEFAULT_SETTINGS, ...data }
+  // Back-compat: older docs stored a single `phone` string instead of `phones`.
+  if (!Array.isArray(merged.phones) || merged.phones.length === 0) {
+    merged.phones = data.phone ? [data.phone] : []
+  }
+  return merged
 }
 
 export function updateSettings(data) {

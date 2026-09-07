@@ -88,7 +88,7 @@ export default function AdminUsers() {
           <button
             type="submit"
             disabled={searching}
-            className="bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 disabled:opacity-50"
+            className="bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700 disabled:opacity-50"
           >
             {searching ? 'Searching...' : 'Find'}
           </button>
@@ -132,7 +132,7 @@ export default function AdminUsers() {
                   <button
                     onClick={() => setRole(searchResult.id, 'assistant')}
                     disabled={busyId === searchResult.id}
-                    className="text-xs font-medium text-emerald-700 border border-emerald-300 rounded px-3 py-1.5 hover:bg-emerald-50 disabled:opacity-40"
+                    className="text-xs font-medium text-orange-700 border border-orange-300 rounded px-3 py-1.5 hover:bg-orange-50 disabled:opacity-40"
                   >
                     Make Assistant
                   </button>

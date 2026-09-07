@@ -77,7 +77,7 @@ export default function AdminOrders() {
                   <button
                     onClick={() => handleStatusChange(order, 'delivered')}
                     disabled={busyId === order.id || order.status === 'delivered'}
-                    className="whitespace-nowrap text-xs font-medium text-emerald-700 border border-emerald-300 rounded px-2 py-1 hover:bg-emerald-50 disabled:opacity-40"
+                    className="whitespace-nowrap text-xs font-medium text-orange-700 border border-orange-300 rounded px-2 py-1 hover:bg-orange-50 disabled:opacity-40"
                   >
                     Mark as Done
                   </button>

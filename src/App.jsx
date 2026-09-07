@@ -17,8 +17,11 @@ import AdminProductForm from './pages/admin/AdminProductForm'
 import AdminProducts from './pages/admin/AdminProducts'
 import AdminProjects from './pages/admin/AdminProjects'
 import AdminRestock from './pages/admin/AdminRestock'
+import AdminSection from './pages/admin/AdminSection'
 import AdminSettings from './pages/admin/AdminSettings'
 import AdminUsers from './pages/admin/AdminUsers'
+import AdminWorkshops from './pages/admin/AdminWorkshops'
+import BookWorkshop from './pages/BookWorkshop'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import CustomOrder from './pages/CustomOrder'
@@ -32,6 +35,7 @@ import ProductDetail from './pages/ProductDetail'
 import Products from './pages/Products'
 import ProjectConfirmation from './pages/ProjectConfirmation'
 import Register from './pages/Register'
+import WorkshopConfirmation from './pages/WorkshopConfirmation'
 
 export default function App() {
   return (
@@ -61,6 +65,11 @@ export default function App() {
                     path="/custom-order-confirmation/:id"
                     element={<CustomOrderConfirmation />}
                   />
+                  <Route path="/book-workshop" element={<BookWorkshop />} />
+                  <Route
+                    path="/workshop-confirmation/:id"
+                    element={<WorkshopConfirmation />}
+                  />
                   <Route path="/login" element={<Login />} />
                   <Route path="/forgot-password" element={<ForgotPassword />} />
                   <Route path="/register" element={<Register />} />
@@ -83,11 +92,13 @@ export default function App() {
                     <Route index element={<AdminDashboard />} />
                     <Route path="products" element={<AdminProducts />} />
                     <Route path="products/:id" element={<AdminProductForm />} />
+                    <Route path="section" element={<AdminSection />} />
                     <Route path="restock" element={<AdminRestock />} />
                     <Route path="categories" element={<AdminCategories />} />
                     <Route path="orders" element={<AdminOrders />} />
                     <Route path="projects" element={<AdminProjects />} />
                     <Route path="custom-orders" element={<AdminCustomOrders />} />
+                    <Route path="workshops" element={<AdminWorkshops />} />
                     <Route path="finance" element={<AdminFinance />} />
                     <Route
                       path="banners"

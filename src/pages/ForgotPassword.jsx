@@ -56,7 +56,7 @@ export default function ForgotPassword() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-emerald-600 text-white font-medium py-2 rounded-md hover:bg-emerald-700 disabled:opacity-50"
+            className="w-full bg-orange-600 text-white font-medium py-2 rounded-md hover:bg-orange-700 disabled:opacity-50"
           >
             {submitting ? 'Sending...' : 'Send Reset Link'}
           </button>
@@ -64,7 +64,7 @@ export default function ForgotPassword() {
       )}
 
       <p className="text-sm text-slate-600 mt-4 text-center">
-        <Link to="/login" className="text-emerald-700 hover:underline">
+        <Link to="/login" className="text-orange-700 hover:underline">
           Back to Sign In
         </Link>
       </p>

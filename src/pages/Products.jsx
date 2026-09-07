@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { getCategories } from '../lib/categories'
@@ -32,7 +32,7 @@ export default function Products() {
   const activeCategory = categories.find((c) => c.id === categoryId)
 
   return (
-    <div className="grid sm:grid-cols-[200px_1fr] gap-6">
+    <div className="grid sm:grid-cols-[200px_1fr] gap-6 sm:gap-8">
       <aside>
         <h2 className="font-semibold text-slate-800 mb-3">Categories</h2>
         <ul className="space-y-1 text-sm">
@@ -41,7 +41,7 @@ export default function Products() {
               onClick={() => setSearchParams(q ? { q } : {})}
               className={`text-left w-full px-2 py-1 rounded ${
                 !categoryId
-                  ? 'bg-emerald-50 text-emerald-700 font-medium'
+                  ? 'bg-orange-50 text-orange-700 font-medium'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -56,7 +56,7 @@ export default function Products() {
                 }
                 className={`text-left w-full px-2 py-1 rounded ${
                   categoryId === c.id
-                    ? 'bg-emerald-50 text-emerald-700 font-medium'
+                    ? 'bg-orange-50 text-orange-700 font-medium'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -80,9 +80,9 @@ export default function Products() {
         ) : filtered.length === 0 ? (
           <p className="text-slate-500">No products found.</p>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+            {filtered.map((p, i) => (
+              <ProductCard key={p.id} product={p} index={i} />
             ))}
           </div>
         )}

@@ -47,7 +47,7 @@ export default function Login() {
         <p className="text-right -mt-1">
           <Link
             to="/forgot-password"
-            className="text-xs text-emerald-700 hover:underline"
+            className="text-xs text-orange-700 hover:underline"
           >
             Forgot password?
           </Link>
@@ -56,14 +56,14 @@ export default function Login() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-emerald-600 text-white font-medium py-2 rounded-md hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full bg-orange-600 text-white font-medium py-2 rounded-md hover:bg-orange-700 disabled:opacity-50"
         >
           {submitting ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
       <p className="text-sm text-slate-600 mt-4 text-center">
         Don't have an account?{' '}
-        <Link to="/register" className="text-emerald-700 hover:underline">
+        <Link to="/register" className="text-orange-700 hover:underline">
           Create one
         </Link>
       </p>

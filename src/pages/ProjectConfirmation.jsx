@@ -27,7 +27,7 @@ export default function ProjectConfirmation() {
         </h1>
         <Link
           to="/"
-          className="inline-block bg-emerald-600 text-white px-6 py-2 rounded-md hover:bg-emerald-700"
+          className="inline-block bg-orange-600 text-white px-6 py-2 rounded-md hover:bg-orange-700"
         >
           Back to Home
         </Link>
@@ -101,7 +101,7 @@ export default function ProjectConfirmation() {
       <div className="text-center">
         <Link
           to="/"
-          className="inline-block bg-emerald-600 text-white px-6 py-2 rounded-md hover:bg-emerald-700"
+          className="inline-block bg-orange-600 text-white px-6 py-2 rounded-md hover:bg-orange-700"
         >
           Back to Home
         </Link>

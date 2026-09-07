@@ -43,7 +43,7 @@ export default function AdminProducts() {
         <h1 className="text-xl font-semibold text-slate-800">Products</h1>
         <Link
           to="/admin/products/new"
-          className="bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700"
+          className="bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700"
         >
           + Add Product
         </Link>
@@ -58,6 +58,7 @@ export default function AdminProducts() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className="bg-slate-50 text-left text-slate-500 border-b border-slate-200">
+                <th className="p-2 font-medium">#</th>
                 <th className="p-2 font-medium">Image</th>
                 <th className="p-2 font-medium">Name</th>
                 <th className="p-2 font-medium">Category</th>
@@ -69,8 +70,9 @@ export default function AdminProducts() {
               </tr>
             </thead>
             <tbody>
-              {products.map((p) => (
+              {products.map((p, i) => (
                 <tr key={p.id} className="border-b border-slate-100 last:border-0">
+                  <td className="p-2 text-slate-400">{i + 1}</td>
                   <td className="p-2">
                     <div className="w-10 h-10 bg-slate-100 rounded overflow-hidden">
                       {p.images?.[0] && (
@@ -85,7 +87,7 @@ export default function AdminProducts() {
                   <td className="p-2 max-w-[220px]">
                     <Link
                       to={`/admin/products/${p.id}`}
-                      className="text-slate-800 hover:text-emerald-700 line-clamp-1"
+                      className="text-slate-800 hover:text-orange-700 line-clamp-1"
                     >
                       {p.name}
                     </Link>
